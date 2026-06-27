@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NutriLife 🥑 - Feira de Ciências</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="app-container">
+        
+        <aside class="sidebar">
+            <div class="sidebar-brand">
+                <span>NutriLife</span>
+                <span class="emoji-logo">🥑</span>
+            </div>
+
+            <div class="score-card">
+                <span class="score-emoji">🔥</span>
+                <div>
+                    <strong>Módulo Interativo</strong>
+                    <div class="project-tag">PROJETO CIÊNCIAS</div>
+                </div>
+            </div>
+
+            <nav class="nav-menu">
+                <button class="nav-item active" id="btn-cadastro" onclick="mudarAba('cadastro')">
+                    <i class="fa-solid fa-user"></i> 1. Criar Perfil
+                </button>
+                <button class="nav-item" id="btn-painel" onclick="mudarAba('painel')">
+                    <i class="fa-solid fa-chart-pie"></i> 2. Meu Painel
+                </button>
+                <button class="nav-item" id="btn-treino" onclick="mudarAba('treino')">
+                    <i class="fa-solid fa-dumbbell"></i> 3. Ideias de Treino
+                </button>
+                <button class="nav-item" id="btn-dieta" onclick="mudarAba('dieta')">
+                    <i class="fa-solid fa-apple-whole"></i> 4. Prato Saudável
+                </button>
+                <button class="nav-item" id="btn-totem" onclick="mudarAba('totem')">
+                    <i class="fa-solid fa-laptop-code"></i> Salvar no Totem
+                </button>
+            </nav>
+        </aside>
+
+        <button id="btn-setinha" onclick="toggleSidebar()">
+            <i class="fa-solid fa-chevron-right"></i>
+        </button>
+
+        <main class="main-content">
+            <header class="header-top">
+                <h1 id="welcome-msg">E aí! Vamos começar? 🥞</h1>
+                <div class="date-badge">26/06/2026</div>
+            </header>
+
+            <section id="panel-cadastro" class="tab-panel active">
+                <div class="card">
+                    <h2 class="section-title">Vamos nos conhecer!</h2>
+                    <p class="section-subtitle">Coloque seus dados abaixo para o nosso sistema montar um painel 100% personalizado.</p>
+                    
+                    <div class="form-group">
+                        <label for="nome">Qual é o seu nome?</label>
+                        <input type="text" id="nome" placeholder="Digite seu nome ou apelido">
+                    </div>
+
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label for="peso">Seu Peso (kg)</label>
+                            <input type="number" id="peso" placeholder="Ex: 65">
+                        </div>
+                        <div class="form-group">
+                            <label for="altura">Sua Altura (cm)</label>
+                            <input type="number" id="altura" placeholder="Ex: 170">
+                        </div>
+                        <div class="form-group">
+                            <label for="idade">Sua Idade</label>
+                            <input type="number" id="idade" placeholder="Ex: 16">
+                        </div>
+                    </div>
+
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label for="sexo">Gênero Biológico</label>
+                            <select id="sexo">
+                                <option value="" disabled selected>Selecione...</option>
+                                <option value="M">Masculino</option>
+                                <option value="F">Feminino</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="nivel-treino">Como é a sua rotina de treinos?</label>
+                            <select id="nivel-treino">
+                                <option value="Iniciante">Tô começando agora (0 a 1x na semana)</option>
+                                <option value="Intermediário">Ativo / Intermediário (2 a 4x na semana)</option>
+                                <option value="Avançado">Atleta / Treino todo dia (5x+ na semana)</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="form-group final-input">
+                        <label for="objetivo">Qual é a sua meta atual?</label>
+                        <select id="objetivo">
+                            <option value="Emagrecimento">Ficar mais leve e queimar energia 🍇</option>
+                            <option value="Hipertrofia">Ganhar massa e volume muscular 🥩</option>
+                            <option value="Manutenção">Apenas manter peso e ter saúde 🥑</option>
+                        </select>
+                    </div>
+
+                    <button class="btn-main" onclick="calcularMetabolismoGeral()">Gerar Meu Universo NutriLife ✨</button>
+                </div>
+            </section>
+
+            <section id="panel-painel" class="tab-panel">
+                <div class="card">
+                    <h2 class="section-title">📊 Resumo Nutricional e Biométrico</h2>
+                    
+                    <div class="metrics-summary-grid">
+                        <div class="biometric-box highlight-imc">
+                            <div class="biometric-title">Índice de Massa Corporal (IMC)</div>
+                            <div id="panel-imc" class="biometric-value">--</div>
+                            <div id="panel-imc-status" class="status-blue">Aguardando dados...</div>
+                        </div>
+                        <div class="biometric-box highlight-energy">
+                            <div class="biometric-title">Gasto Calórico Alvo Diário</div>
+                            <div id="panel-gasto" class="biometric-value">--</div>
+                            <div class="status-gold">Alvo calórico recomendado</div>
+                        </div>
+                        <div class="biometric-box">
+                            <div class="biometric-title">Metabolismo Basal (TMB)</div>
+                            <div id="panel-tmb" class="biometric-value">--</div>
+                            <div class="status-muted">Gasto vital de sobrevivência</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="water-section">
+                        <h2 class="section-title title-water">💧 Meta de Água</h2>
+                        <div id="water-text" class="water-counter">0 ml / -- ml</div>
+                        <div class="progress-container">
+                            <div id="water-bar" class="progress-bar bar-water"></div>
+                        </div>
+                        <div class="btn-water-grid">
+                            <button class="btn-water" onclick="beberAgua(250)">+ 250ml 🥛</button>
+                            <button class="btn-water" onclick="beberAgua(500)">+ 500ml 🍶</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <h2 class="section-title">🧬 Distribuição de Macronutrientes</h2>
+                    
+                    <div class="macro-row">
+                        <div class="macro-label"><span>Proteínas 🥩</span> <span id="txt-p">0g</span></div>
+                        <div class="progress-container macro-bar-height">
+                            <div id="macro-p" class="progress-bar bar-protein"></div>
+                        </div>
+                    </div>
+                    <div class="macro-row">
+                        <div class="macro-label"><span>Carboidratos 🍞</span> <span id="txt-c">0g</span></div>
+                        <div class="progress-container macro-bar-height">
+                            <div id="macro-c" class="progress-bar bar-carb"></div>
+                        </div>
+                    </div>
+                    <div class="macro-row">
+                        <div class="macro-label"><span>Gorduras 🥑</span> <span id="txt-g">0g</span></div>
+                        <div class="progress-container macro-bar-height">
+                            <div id="macro-g" class="progress-bar bar-fat"></div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section id="panel-treino" class="tab-panel">
+                <div class="card">
+                    <h2 class="section-title title-workout">🏋️ Planejamento de Treino e Cardio Semanal</h2>
+                    <div id="workout-plan-content" class="agenda-semanal">
+                        <div class="empty-state">⚠️ Crie seu perfil na primeira aba para gerar seu cronograma de treinos adaptado.</div>
+                    </div>
+                </div>
+            </section>
+
+            <section id="panel-dieta" class="tab-panel">
+                <div class="card">
+                    <h2 class="section-title title-diet">🍽️ Sugestão de Cronograma Alimentar</h2>
+                    <div id="diet-plan-content">
+                        <div class="empty-state">⚠️ Crie seu perfil na primeira aba para ver suas sugestões de refeições equilibradas.</div>
+                    </div>
+                </div>
+            </section>
+
+            <section id="panel-totem" class="tab-panel">
+                <div class="card">
+                    <h2 class="section-title">🚀 Seu Laudo Oficial NutriLife</h2>
+                    
+                    <div class="laudo-box" id="laudo-completo">
+                        <div class="empty-state">⚠️ Preencha os dados na primeira aba para computar o Laudo Oficial.</div>
+                    </div>
+
+                    <div class="totem-actions">
+                        <label for="totem-whatsapp">📱 Celular/WhatsApp dos Pais (com DDD)</label>
+                        <input type="text" id="totem-whatsapp" placeholder="Ex: 21999998888">
+                        <button class="btn-main" onclick="enviarLaudoWhatsApp()">Concluir e Enviar Laudo 🏁</button>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
+
+
